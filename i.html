@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Typing Master with Analytics</title>
+  <link rel="stylesheet" href="sty.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>⌨️ Smart Typing Master</h1>
+      <span class="mode-badge" id="mode-indicator">মোড: সাধারণ প্র্যাকটিস</span>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value" id="wpm">0</div>
+        <div class="stat-label">গতি (WPM)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="accuracy">100%</div>
+        <div class="stat-label">অ্যাকুরেসি</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="errors">0</div>
+        <div class="stat-label">ভুল অক্ষর</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="timer">0s</div>
+        <div class="stat-label">সময়</div>
+      </div>
+    </div>
+
+    <div class="typing-box" id="typing-box" onclick="focusInput()">
+      <div id="text-display"></div>
+      <input type="text" id="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="controls">
+      <button class="btn-primary" onclick="startNormalTest()">🔄 নতুন টেস্ট</button>
+      <button class="btn-smart" id="smart-practice-btn" onclick="startSmartPractice()" disabled>
+        🎯 দুর্বল অক্ষর নিয়ে প্র্যাকটিস করুন
+      </button>
+    </div>
+
+    <div class="analytics-section">
+      <div class="analytics-header">
+        <h2>📊 অক্ষরপ্রতি গড় সময় (মিলিসেকেন্ডে)</h2>
+        <div class="weak-keys-list" id="weak-keys-display">দুর্বল অক্ষর: এখনো শনাক্ত হয়নি</div>
+      </div>
+      <div class="chart-container" id="chart-container">
+        <div class="empty-chart">টাইপিং শুরু করলে এখানে প্রতিটি অক্ষরের গতি গ্রাফ আকারে দেখা যাবে...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sc.js"></script>
+</body>
+
+</html>
